@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual VFX e Animações - Dungeon Descend</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 100%);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(20, 20, 40, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        /* Navegação */
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 107, 107, 0.3);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 107, 107, 0.15);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            padding: 8px 20px;
+            border-radius: 30px;
+            color: #ff9f43;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 107, 107, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .nav-home {
+            background: linear-gradient(135deg, #ff6b6b, #ff9f43);
+            color: #1a1a2e;
+            border: none;
+        }
+
+        .nav-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .page-title {
+            font-size: 1.2rem;
+            color: #feca57;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ff6b6b, #ff9f43, #feca57);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff6b6b;
+            color: #ff9f43;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #feca57;
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #54a0ff;
+        }
+
+        pre {
+            background: #0d0d1a;
+            padding: 15px 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border: 1px solid #ff6b6b30;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #e6e6e6;
+        }
+
+        code {
+            background: #0d0d1a;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #ff9f43;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(13, 13, 26, 0.6);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ff6b6b30;
+        }
+
+        th {
+            background: #ff6b6b;
+            color: #1a1a2e;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin: 0 5px;
+        }
+
+        .badge-vfx { background: #ff9f43; color: #1a1a2e; }
+        .badge-shader { background: #5f27cd; color: #fff; }
+        .badge-animation { background: #00d2d3; color: #1a1a2e; }
+        .badge-aoe { background: #ff6b6b; color: #fff; }
+
+        .note {
+            background: rgba(255, 159, 67, 0.1);
+            border-left: 4px solid #ff9f43;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .warning {
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 4px solid #ff6b6b;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .success {
+            background: rgba(0, 210, 211, 0.1);
+            border-left: 4px solid #00d2d3;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .flowchart {
+            background: #0d0d1a;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            font-family: monospace;
+            margin: 20px 0;
+            border: 1px solid #ff6b6b30;
+            font-size: 0.8rem;
+        }
+
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ff6b6b, #ff9f43, #feca57, transparent);
+            margin: 30px 0;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.4rem; }
+            table { font-size: 0.75rem; }
+            th, td { padding: 8px 10px; }
+            .nav-bar { flex-direction: column; text-align: center; }
+        }
+
+        .animation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .animation-card {
+            background: rgba(13, 13, 26, 0.8);
+            border: 1px solid #ff6b6b30;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .animation-card strong {
+            color: #ff9f43;
+        }
+
+        .direction-map {
+            background: #0d0d1a;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-family: monospace;
+            margin: 20px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 107, 107, 0.2);
+            color: #666;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Barra de Navegação -->
+        <div class="nav-bar">
+            <div class="page-title">📖 Manual VFX & Animações</div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-btn nav-home">🏠 Home</a>
+                <a href="sfx_manual.html" class="nav-btn">🔊 Ir para SFX →</a>
+            </div>
+        </div>
+
+        <h1>✨ Manual VFX e Animações - Dungeon Descend</h1>
+        <p>Sistema de Efeitos Visuais, Shaders e Animações de Personagens</p>
+
+        <!-- Estrutura -->
+        <h2>📂 1. Estrutura de Arquivos</h2>
+        <pre><code>res://
+├── vfx/
+│   ├── core/
+│   │   ├── vfx_manager.gd          # Singleton - pool de efeitos visuais
+│   │   └── vfx_event.gd            # Enum com todos os tipos de VFX
+│   ├── components/
+│   │   ├── combatant_node.gd       # Animações e shaders do personagem
+│   │   └── combatant_layer.gd      # Camada de combatentes
+│   ├── effects/
+│   │   ├── slash/slash_light.tscn
+│   │   ├── impact/impact_light.tscn
+│   │   ├── impact/impact_crit.tscn
+│   │   └── fire/impact_fire.tscn
+│   ├── projectiles/
+│   │   └── fire/fireball_projectile.tscn
+│   ├── shaders/
+│   │   ├── burn.gdshader           # Queimadura no personagem
+│   │   ├── dissolve.gdshader       # Dissolução na morte
+│   │   ├── hit_flash.gdshader      # Flash ao receber dano
+│   │   └── outline.gdshader        # Contorno de seleção
+│   └── textures/
+│       └── noise_dissolve.png
+├── assets/sprites/hero/
+│   └── mago/
+│       ├── mago.png                # Sprite estático
+│       └── mago_animation.tres     # SpriteFrames com todas animações
+└── battle/
+    ├── battle_area.gd
+    └── battle_scene.gd</code></pre>
+
+        <!-- ActionData -->
+        <h2>📊 2. ActionData - Campos de VFX e Projétil</h2>
+        
+        <h3>🎯 Projétil</h3>
+        <table>
+            <thead><tr><th>Campo</th><th>Tipo</th><th>Descrição</th></tr></thead>
+            <tbody>
+                <tr><td><code>projectile_texture</code></td><td>Texture2D</td><td>Textura estática (fallback se não tiver frames)</td></tr>
+                <tr><td><code>projectile_frames</code></td><td>SpriteFrames</td><td>Animação (ex: fireball_anim.tres)</td></tr>
+                <tr><td><code>projectile_scale</code></td><td>Vector2</td><td>Escala (default: 1,1)</td></tr>
+                <tr><td><code>projectile_speed</code></td><td>float</td><td>Velocidade (default: 1.0)</td></tr>
+            </tbody>
+        </table>
+
+        <h3>💥 Impacto Visual</h3>
+        <table>
+            <thead><tr><th>Campo</th><th>Tipo</th><th>Descrição</th></tr></thead>
+            <tbody>
+                <tr><td><code>impact_type</code></td><td>int</td><td>VFXEvent.Type (default: -1 = automático)</td></tr>
+                <tr><td><code>target_effect</code></td><td>String</td><td>"burn", "freeze", "" = nenhum</td></tr>
+                <tr><td><code>target_effect_dur</code></td><td>float</td><td>Duração em segundos (default: 2.0)</td></tr>
+            </tbody>
+        </table>
+
+        <h3>🌊 Configurações de Área (AoE)</h3>
+        <table>
+            <thead><tr><th>Campo</th><th>Tipo</th><th>Descrição</th></tr></thead>
+            <tbody>
+                <tr><td><code>aoe_projectile_frames</code></td><td>SpriteFrames</td><td>Projétil do AoE</td></tr>
+                <tr><td><code>aoe_impact_type</code></td><td>int</td><td>VFX do impacto central</td></tr>
+                <tr><td><code>aoe_cascade_type</code></td><td>int</td><td>VFX em cada tile da cascata</td></tr>
+                <tr><td><code>aoe_cascade_delay</code></td><td>float</td><td>Delay entre tiles (default: 0.05)</td></tr>
+                <tr><td><code>aoe_instant</code></td><td>bool</td><td>true = sem projétil (efeito direto)</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Animações -->
+        <h2>🎬 3. Sistema de Animações (CombatantNode)</h2>
+
+        <h3>3.1 Animações por SpriteFrames</h3>
+        <p>Cada personagem precisa de um arquivo <code>.tres</code> (SpriteFrames) com as seguintes animações:</p>
+        
+        <div class="animation-grid">
+            <div class="animation-card"><strong>idle_down_right</strong><br>↘ Parado<br>2-4 frames • 5 FPS</div>
+            <div class="animation-card"><strong>idle_down_left</strong><br>↙ Parado<br>2-4 frames • 5 FPS</div>
+            <div class="animation-card"><strong>idle_up_right</strong><br>↗ Parado<br>2-4 frames • 5 FPS</div>
+            <div class="animation-card"><strong>idle_up_left</strong><br>↖ Parado<br>2-4 frames • 5 FPS</div>
+            <div class="animation-card"><strong>walk_down_right</strong><br>↘ Andando<br>4-6 frames • 10 FPS</div>
+            <div class="animation-card"><strong>walk_down_left</strong><br>↙ Andando<br>4-6 frames • 10 FPS</div>
+            <div class="animation-card"><strong>walk_up_right</strong><br>↗ Andando<br>4-6 frames • 10 FPS</div>
+            <div class="animation-card"><strong>walk_up_left</strong><br>↖ Andando<br>4-6 frames • 10 FPS</div>
+            <div class="animation-card"><strong>attack_down_right</strong><br>↘ Ataque melee<br>4-6 frames • 10 FPS</div>
+            <div class="animation-card"><strong>attack_down_left</strong><br>↙ Ataque melee<br>4-6 frames • 10 FPS</div>
+            <div class="animation-card"><strong>attack_up_right</strong><br>↗ Ataque melee<br>4-6 frames • 10 FPS</div>
+            <div class="animation-card"><strong>attack_up_left</strong><br>↖ Ataque melee<br>4-6 frames • 10 FPS</div>
+            <div class="animation-card"><strong>ranged_down_right</strong><br>↘ Ataque ranged<br>4-6 frames • 10 FPS</div>
+            <div class="animation-card"><strong>ranged_down_left</strong><br>↙ Ataque ranged<br>4-6 frames • 10 FPS</div>
+            <div class="animation-card"><strong>ranged_up_right</strong><br>↗ Ataque ranged<br>4-6 frames • 10 FPS</div>
+            <div class="animation-card"><strong>ranged_up_left</strong><br>↖ Ataque ranged<br>4-6 frames • 10 FPS</div>
+            <div class="animation-card"><strong>death_down_right</strong><br>↘ Morte<br>4-6 frames • 8 FPS</div>
+            <div class="animation-card"><strong>death_down_left</strong><br>↙ Morte<br>4-6 frames • 8 FPS</div>
+            <div class="animation-card"><strong>death_up_right</strong><br>↗ Morte<br>4-6 frames • 8 FPS</div>
+            <div class="animation-card"><strong>death_up_left</strong><br>↖ Morte<br>4-6 frames • 8 FPS</div>
+        </div>
+
+        <h3>3.2 Mapeamento de Direções</h3>
+        <div class="direction-map">
+            <code>
+            Grid → Tela → Animação:<br><br>
+            col+ (direita) → ↘ → _down_right<br>
+            col- (esquerda) → ↖ → _up_left<br>
+            row+ (baixo)   → ↙ → _down_left<br>
+            row- (cima)    → ↗ → _up_right
+            </code>
+        </div>
+
+        <h3>3.3 Shaders</h3>
+        <table>
+            <thead><tr><th>Shader</th><th>Gatilho</th><th>Efeito</th></tr></thead>
+            <tbody>
+                <tr><td><code>hit_flash</code></td><td><code>play_hit_flash()</code></td><td>Branco/amarelo no impacto</td></tr>
+                <tr><td><code>outline</code></td><td><code>set_outline()</code></td><td>Contorno amarelo/branco</td></tr>
+                <tr><td><code>dissolve</code></td><td><code>play_death()</code></td><td>Dissolve com borda laranja</td></tr>
+                <tr><td><code>burn</code></td><td><code>play_burn()</code></td><td>Chamas dançantes no sprite</td></tr>
+            </tbody>
+        </table>
+
+        <div class="note">
+            💡 <strong>Fallback:</strong> Se não houver SpriteFrames, o sistema usa:<br>
+            • Idle: sprite estático<br>
+            • Attack melee: squash/stretch + lunge<br>
+            • Death: dissolve shader
+        </div>
+
+        <!-- Tipos de VFX -->
+        <h2>🎨 4. Tipos de VFX (VFXEvent.Type)</h2>
+        <pre><code>enum Type {
+    SLASH_LIGHT,        # Corte corpo a corpo
+    IMPACT_LIGHT,       # Impacto normal
+    IMPACT_CRIT,        # Impacto crítico
+    SKILL_FIRE,         # Explosão de fogo
+    SKILL_ICE,          # Explosão de gelo
+    SKILL_LIGHTNING,    # Raio
+    SKILL_HOLY,         # Luz sagrada
+    PROJECTILE_ARROW,   # Flecha
+    PROJECTILE_MAGIC,   # Projétil mágico
+}</code></pre>
+
+        <h3>Registro de Efeitos (VFXManager)</h3>
+        <pre><code>const EFFECT_SCENES: Dictionary = {
+    VFXEvent.Type.SLASH_LIGHT:     preload("res://vfx/effects/slash/slash_light.tscn"),
+    VFXEvent.Type.IMPACT_LIGHT:    preload("res://vfx/effects/impact/impact_light.tscn"),
+    VFXEvent.Type.IMPACT_CRIT:     preload("res://vfx/effects/impact/impact_crit.tscn"),
+    VFXEvent.Type.SKILL_FIRE:      preload("res://vfx/effects/fire/impact_fire.tscn"),
+    VFXEvent.Type.SKILL_LIGHTNING: preload("res://vfx/effects/lightning/lightning_strike.tscn"),
+}</code></pre>
+
+        <!-- Tutoriais -->
+        <h2>🛠️ 5. Tutoriais de VFX e Animações</h2>
+
+        <h3>5.1 Adicionar novo efeito visual</h3>
+        <ol>
+            <li>Crie a cena (ex: <code>ice_explosion.tscn</code>) com ProjectileVFX como nó raiz</li>
+            <li>Coloque o SpriteFrames no campo <code>sprite_frames</code> do nó</li>
+            <li>Adicione o tipo no <code>VFXEvent.Type</code>:</li>
+        </ol>
+        <pre><code>SKILL_ICE,</code></pre>
+        <ol start="4">
+            <li>Registre no <code>VFXManager.EFFECT_SCENES</code>:</li>
+        </ol>
+        <pre><code>VFXEvent.Type.SKILL_ICE: preload("res://vfx/effects/ice/ice_explosion.tscn"),</code></pre>
+        <ol start="5">
+            <li>Use na skill:</li>
+        </ol>
+        <pre><code>impact_type = VFXEvent.Type.SKILL_ICE</code></pre>
+
+        <h3>5.2 Criar novo projétil animado</h3>
+        <ol>
+            <li>Crie o SpriteFrames (<code>.tres</code>) com a animação (ex: <code>ice_shard.tres</code>)</li>
+            <li>Use na skill:</li>
+        </ol>
+        <pre><code>projectile_frames = preload("res://vfx/projectiles/ice/ice_shard.tres")</code></pre>
+        <div class="note">💡 Não precisa de <code>.tscn</code> para projétil - o BattleArea cria AnimatedSprite2D automaticamente.</div>
+
+        <h3>5.3 Configurar animações para um herói/inimigo</h3>
+        <ol>
+            <li>Crie o SpriteFrames com as 20 animações (idle/walk/attack/ranged/death × 4 direções)</li>
+            <li>No HeroData/EnemyData do personagem, arraste o <code>.tres</code> para o campo <code>sprite_frames</code></li>
+        </ol>
+        <pre><code>sprite_frames = preload("res://assets/sprites/enemy/orc_warrior/orc_warrior_animation.tres")</code></pre>
+
+        <!-- Fluxos -->
+        <h2>🔄 6. Fluxos de Execução</h2>
+
+        <h3>Onde cada animação toca</h3>
+        <table>
+            <thead><tr><th>Evento</th><th>Animação</th><th>Fallback</th></tr></thead>
+            <tbody>
+                <tr><td>Parado</td><td><code>idle_*</code> (SpriteFrames)</td><td>Sprite estático</td></tr>
+                <tr><td>Movendo</td><td><code>walk_*</code> (SpriteFrames)</td><td>Sprite estático + trail</td></tr>
+                <tr><td>Ataque melee</td><td><code>attack_*</code> (SpriteFrames)</td><td>Squash/stretch + lunge</td></tr>
+                <tr><td>Ataque ranged</td><td><code>ranged_*</code> (SpriteFrames)</td><td>Sprite estático</td></tr>
+                <tr><td>Morte</td><td><code>death_*</code> (SpriteFrames) + dissolve</td><td>Dissolve shader</td></tr>
+                <tr><td>Dano recebido</td><td colspan="2">Hit flash + knockback</td></tr>
+                <tr><td>Queimando</td><td colspan="2">Burn shader (FBM)</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Fluxo completo de skill ranged</h3>
+        <div class="flowchart">
+            <code>
+            1. Jogador seleciona skill no ActionPanel<br>
+            2. _execute_current_item() → _execute_action()<br>
+            3. _pending_attack_action = action<br>
+            4. Jogador escolhe alvo → _execute_confirm_attack()<br>
+            5. animate_ranged_attack()<br>
+            &nbsp;&nbsp;&nbsp;├── Animação do personagem (ranged_* ou sprite estático)<br>
+            &nbsp;&nbsp;&nbsp;├── Projétil viaja (projectile_frames > texture > ColorRect)<br>
+            &nbsp;&nbsp;&nbsp;└── Chegada ao alvo:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Impacto visual (impact_type ou automático)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Hit flash + reação<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Efeito no alvo (burn/freeze)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── on_done() → próximo turno
+            </code>
+        </div>
+
+        <h3>Fluxo completo de skill AoE</h3>
+        <div class="flowchart">
+            <code>
+            1-4. Igual ao single target<br>
+            5. animate_aoe_attack()<br>
+            &nbsp;&nbsp;&nbsp;├── Animação do personagem (ranged_*/attack_*)<br>
+            &nbsp;&nbsp;&nbsp;├── Projétil viaja (se ranged e não aoe_instant)<br>
+            &nbsp;&nbsp;&nbsp;└── Explosão:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Impacto central (aoe_impact_type)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Cascata nos tiles (aoe_cascade_type, delay)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── VFX em cada tile<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── Hit flash + reação<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── Efeito no alvo (burn)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Anel de explosão (fade out)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── on_done()
+            </code>
+        </div>
+
+        <div class="footer">
+            Dungeon Descend - Sistema de VFX e Animações v1.0
+        </div>
+    </div>
+</body>
+</html>

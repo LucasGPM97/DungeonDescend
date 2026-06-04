@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual SFX - Dungeon Descend</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 100%);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(20, 20, 40, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        /* Navegação */
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 107, 107, 0.3);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 107, 107, 0.15);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            padding: 8px 20px;
+            border-radius: 30px;
+            color: #ff9f43;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 107, 107, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .nav-home {
+            background: linear-gradient(135deg, #ff6b6b, #ff9f43);
+            color: #1a1a2e;
+            border: none;
+        }
+
+        .nav-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .page-title {
+            font-size: 1.2rem;
+            color: #feca57;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ff6b6b, #ff9f43, #feca57);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff6b6b;
+            color: #ff9f43;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #feca57;
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #54a0ff;
+        }
+
+        pre {
+            background: #0d0d1a;
+            padding: 15px 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border: 1px solid #ff6b6b30;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #e6e6e6;
+        }
+
+        code {
+            background: #0d0d1a;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #ff9f43;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(13, 13, 26, 0.6);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ff6b6b30;
+        }
+
+        th {
+            background: #ff6b6b;
+            color: #1a1a2e;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin: 0 5px;
+        }
+
+        .badge-sfx { background: #ff9f43; color: #1a1a2e; }
+        .badge-impact { background: #ff6b6b; color: #1a1a2e; }
+        .badge-move { background: #feca57; color: #1a1a2e; }
+        .badge-death { background: #5f27cd; color: #fff; }
+
+        .note {
+            background: rgba(255, 159, 67, 0.1);
+            border-left: 4px solid #ff9f43;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .warning {
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 4px solid #ff6b6b;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .success {
+            background: rgba(0, 210, 211, 0.1);
+            border-left: 4px solid #00d2d3;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ff6b6b, #ff9f43, #feca57, transparent);
+            margin: 30px 0;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.4rem; }
+            table { font-size: 0.75rem; }
+            th, td { padding: 8px 10px; }
+            .nav-bar { flex-direction: column; text-align: center; }
+        }
+
+        .sfx-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .sfx-card {
+            background: rgba(13, 13, 26, 0.8);
+            border: 1px solid #ff6b6b30;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .sfx-card strong {
+            color: #ff9f43;
+        }
+
+        .sfx-card .key {
+            font-family: monospace;
+            background: #1a1a2e;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: #feca57;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 107, 107, 0.2);
+            color: #666;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Barra de Navegação -->
+        <div class="nav-bar">
+            <div class="page-title">🔊 Manual SFX & Áudio</div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-btn nav-home">🏠 Home</a>
+                <a href="vfx_manual.html" class="nav-btn">✨ Ir para VFX →</a>
+            </div>
+        </div>
+
+        <h1>🔊 Manual SFX - Dungeon Descend</h1>
+        <p>Sistema de Áudio, Efeitos Sonoros e Bancos de Som</p>
+
+        <!-- Estrutura -->
+        <h2>📂 1. Estrutura de Arquivos</h2>
+        <pre><code>res://
+├── vfx/components/
+│   └── sfx_manager.gd          # Singleton - pool de áudio
+└── audio/sfx/
+    ├── impacts/
+    │   ├── hit_light_1.ogg
+    │   ├── hit_heavy_1.ogg
+    │   └── hit_crit_1.ogg
+    ├── movement/
+    │   ├── whoosh_sword_1.ogg
+    │   ├── whoosh_magic_1.ogg
+    │   ├── whoosh_bow_1.mp3
+    │   ├── step_stone_1.ogg
+    │   ├── step_grass_1.ogg
+    │   └── step_mud_1.ogg
+    ├── skills/
+    │   └── thunder_1.ogg
+    └── death/
+        ├── hero_death_1.ogg
+        └── enemy_death_1.ogg</code></pre>
+
+        <!-- ActionData SFX -->
+        <h2>📊 2. ActionData - Campos de Áudio</h2>
+        <table>
+            <thead><tr><th>Campo</th><th>Tipo</th><th>Descrição</th></tr></thead>
+            <tbody>
+                <tr><td><code>sfx_cast</code></td><td>String</th><th>Som ao lançar (ex: "whoosh_magic")</th>
+                <tr>
+                <tr><td><code>sfx_impact</code></td><td>String</td>
+                <td>Som no impacto (ex: "skill_fire", "silent")</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Bancos de SFX -->
+        <h2>🎵 3. Bancos de SFX</h2>
+        <pre><code>const SFX_BANKS: Dictionary = {
+    # Impactos
+    "impact_light": [preload("res://audio/sfx/impacts/hit_light_1.ogg")],
+    "impact_heavy": [preload("res://audio/sfx/impacts/hit_heavy_1.ogg")],
+    "impact_crit":  [preload("res://audio/sfx/impacts/hit_crit_1.ogg")],
+
+    # Whoosh
+    "whoosh_sword": [preload("res://audio/sfx/movement/whoosh_sword_1.ogg")],
+    "whoosh_magic": [preload("res://audio/sfx/movement/whoosh_magic_1.ogg")],
+    "whoosh_bow":   [preload("res://audio/sfx/movement/whoosh_bow_1.mp3")],
+
+    # Passos
+    "step_stone": [preload("res://audio/sfx/movement/step_stone_1.ogg")],
+    "step_grass": [],
+    "step_mud":   [],
+
+    # Skills
+    "skill_fire":  [],
+    "skill_holy":  [],
+    "chuva_flechas": [preload("res://audio/sfx/skill/arqueiro/chuva_flechas_1.ogg")],
+
+    # Morte
+    "death_hero":  [preload("res://audio/sfx/death/hero_death_1.ogg")],
+    "death_enemy": [preload("res://audio/sfx/death/enemy_death_1.ogg")],
+
+    # Silêncio
+    "silent": [],
+}</code></pre>
+
+        <div class="sfx-grid">
+            <div class="sfx-card">
+                <strong>🔊 Impactos</strong><br>
+                <code>impact_light</code> - Impacto leve/normal<br>
+                <code>impact_heavy</code> - Impacto pesado<br>
+                <code>impact_crit</code> - Impacto crítico
+                <div class="key">uso: sfx_impact = "impact_light"</div>
+            </div>
+            <div class="sfx-card">
+                <strong>🌀 Whoosh (Movimento de arma)</strong><br>
+                <code>whoosh_sword</code> - Espada/melee<br>
+                <code>whoosh_magic</code> - Magia/ranged<br>
+                <code>whoosh_bow</code> - Arco/flecha
+                <div class="key">uso: sfx_cast = "whoosh_magic"</div>
+            </div>
+            <div class="sfx-card">
+                <strong>👣 Passos</strong><br>
+                <code>step_stone</code> - Pedra/masmorra<br>
+                <code>step_grass</code> - Grama<br>
+                <code>step_mud</code> - Lama
+                <div class="key">uso: fixo no animate_move()</div>
+            </div>
+            <div class="sfx-card">
+                <strong>💀 Morte</strong><br>
+                <code>death_hero</code> - Morte do herói<br>
+                <code>death_enemy</code> - Morte do inimigo
+                <div class="key">uso: fixo no start_death_animation()</div>
+            </div>
+            <div class="sfx-card">
+                <strong>✨ Skills</strong><br>
+                <code>skill_fire</code> - Magia de fogo<br>
+                <code>skill_holy</code> - Magia sagrada/cura<br>
+                <code>thunder</code> - Raio/trovão (adicione!)
+                <div class="key">uso: sfx_impact = "skill_fire"</div>
+            </div>
+            <div class="sfx-card">
+                <strong>🔇 Silêncio</strong><br>
+                <code>silent</code> - Banco vazio, sem som
+                <div class="key">uso: sfx_cast = "silent"</div>
+            </div>
+        </div>
+
+        <!-- Onde cada som toca -->
+        <h2>📍 4. Onde cada som toca</h2>
+        <table>
+            <thead><tr><th>Evento</th><th>Som</th><th>Controlado por</th></tr></thead>
+            <tbody>
+                <tr><td>Lançar skill ranged</td><td><code>sfx_cast</code></td><td>ActionData.sfx_cast</td></tr>
+                <tr><td>Lançar skill AoE</td><td><code>sfx_cast</code></td><td>ActionData.sfx_cast</td></tr>
+                <tr><td>Impacto single</td><td><code>sfx_impact</code></td><td>ActionData.sfx_impact</td></tr>
+                <tr><td>Impacto AoE (centro)</td><td><code>sfx_impact</code></td><td>ActionData.sfx_impact</td></tr>
+                <tr><td>Impacto AoE (cascata)</td><td><code>sfx_impact</code></td><td>ActionData.sfx_impact (se adicionado)</td></tr>
+                <tr><td>Ataque melee</td><td><code>whoosh_sword</code></td><td>Fixo no animate_attack</td></tr>
+                <tr><td>Passo</td><td><code>step_stone/grass/mud</code></td><td>Fixo no animate_move</td></tr>
+                <tr><td>Morte herói</td><td><code>death_hero</code></td><td>Fixo no start_death_animation</td></tr>
+                <tr><td>Morte inimigo</td><td><code>death_enemy</code></td><td>Fixo no start_death_animation</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Tutoriais -->
+        <h2>🛠️ 5. Tutoriais de SFX</h2>
+
+        <h3>5.1 Adicionar novo banco de som</h3>
+        <ol>
+            <li>Adicione os arquivos de áudio na pasta correta (<code>audio/sfx/</code>)</li>
+            <li>No <code>SFX_BANKS</code>, adicione a nova entrada:</li>
+        </ol>
+        <pre><code>"thunder": [
+    preload("res://audio/sfx/skills/thunder_1.ogg"),
+    preload("res://audio/sfx/skills/thunder_2.ogg"),
+],</code></pre>
+        <ol start="3">
+            <li>Use na skill:</li>
+        </ol>
+        <pre><code>sfx_impact = "thunder"</code></pre>
+
+        <h3>5.2 Silenciar uma skill</h3>
+        <p>Duas formas de silenciar completamente um evento sonoro:</p>
+        <pre><code># Opção 1 - String vazia
+sfx_cast = ""
+sfx_impact = ""
+
+# Opção 2 - Banco "silent" (já registrado no SFX_BANKS)
+sfx_cast = "silent"
+sfx_impact = "silent"</code></pre>
+
+        <h3>5.3 Som customizado para inimigo específico</h3>
+        <p>No <code>BattleScene._enemy_do_attack()</code>:</p>
+        <pre><code>var enemy_type: String = BattleState.TURN_QUEUE[attacker_idx].get("type", "")
+match enemy_type:
+    "Undead":   enemy_action.sfx_cast = "whoosh_bow"
+    "Mage":     enemy_action.sfx_cast = "whoosh_magic"
+    "Goblin":   enemy_action.sfx_cast = ""        # usa padrão</code></pre>
+
+        <!-- Exemplos de Skills -->
+        <h2>📝 6. Exemplos de Skills com SFX</h2>
+
+        <div class="sfx-grid">
+            <div class="sfx-card">
+                <strong>⚔️ Ataque Melee</strong>
+                <pre style="margin: 8px 0; font-size: 0.7rem;"><code>class_name AtqCorte
+extends ActionData
+func _init() -> void:
+    label = "Corte"
+    attack_range = 1
+    # Usa whoosh_sword automático</code></pre>
+            </div>
+            <div class="sfx-card">
+                <strong>🔥 Magia de Fogo</strong>
+                <pre style="margin: 8px 0; font-size: 0.7rem;"><code>class_name SpellFogo
+extends ActionData
+func _init() -> void:
+    label = "Fogo"
+    attack_range = 4
+    sfx_cast = "whoosh_magic"
+    sfx_impact = "skill_fire"</code></pre>
+            </div>
+            <div class="sfx-card">
+                <strong>⚡ Raio Instantâneo</strong>
+                <pre style="margin: 8px 0; font-size: 0.7rem;"><code>class_name SpellRaio
+extends ActionData
+func _init() -> void:
+    label = "Raio"
+    attack_range = 4
+    sfx_cast = "whoosh_magic"
+    sfx_impact = "thunder"
+    aoe_instant = true</code></pre>
+            </div>
+            <div class="sfx-card">
+                <strong>💚 Cura Silenciosa</strong>
+                <pre style="margin: 8px 0; font-size: 0.7rem;"><code>class_name SpellCura
+extends ActionData
+func _init() -> void:
+    label = "Cura"
+    attack_range = 3
+    targets_allies = true
+    sfx_cast = "skill_holy"
+    sfx_impact = "silent"</code></pre>
+            </div>
+        </div>
+
+        <!-- Resumo Rápido -->
+        <h2>📋 7. Resumo Rápido - SFX</h2>
+        <table>
+            <thead><tr><th>O que fazer</th><th>Onde modificar</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td>Adicionar novo som</td><td><code>SFX_BANKS</code> no SFXManager.gd</td><td><code>"meu_som": [preload(...)]</code></td></tr>
+                <tr><td>Usar som na skill</td><td>campos <code>sfx_cast</code> ou <code>sfx_impact</code></td><td><code>sfx_cast = "whoosh_magic"</code></td></tr>
+                <tr><td>Silenciar skill</td><td>campos de áudio</td><td><code>sfx_impact = ""</code> ou <code>"silent"</code></td></tr>
+                <tr><td>Som customizado por inimigo</td><td><code>BattleScene._enemy_do_attack()</code></td><td><code>match enemy_type: ...</code></td></tr>
+            </tbody>
+        </table>
+
+        <div class="note">
+            💡 <strong>Dica:</strong> O SFXManager gerencia pool de áudio e toca sons em broadcast (sem posição 3D).<br>
+            Para adicionar sons com fallback, o sistema automaticamente usa sons padrão se a string for vazia.
+        </div>
+
+        <div class="warning">
+            ⚠️ <strong>Atenção:</strong> Arquivos de áudio devem estar em formatos compatíveis (.ogg, .mp3, .wav).<br>
+            O Godot recomenda .ogg para melhor performance.
+        </div>
+
+        <div class="footer">
+            Dungeon Descend - Sistema de SFX v1.0
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dungeon Descend - Documentação Técnica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(20, 20, 40, 0.95);
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ff6b6b, #ff9f43, #feca57);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+            border-bottom: 1px solid rgba(255, 107, 107, 0.3);
+            padding-bottom: 20px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: rgba(13, 13, 26, 0.8);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #ff6b6b;
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.2);
+            background: rgba(13, 13, 26, 0.95);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ff6b6b, #ff9f43);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .card p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .card-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff9f43;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 107, 107, 0.2);
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .footer a {
+            color: #ff9f43;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .version {
+            display: inline-block;
+            background: rgba(255, 107, 107, 0.15);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .card h2 {
+                font-size: 1.4rem;
+            }
+            .cards-grid {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚔️ Dungeon Descend</h1>
+        <div class="subtitle">
+            Documentação Técnica do Sistema de Combate
+            <div class="version">v1.0.0</div>
+        </div>
+
+        <div class="cards-grid">
+            <a href="vfx_manual.html" class="card">
+                <div class="card-icon">✨</div>
+                <h2>Manual VFX & Animações</h2>
+                <p>Efeitos visuais, shaders, animações de personagens, projéteis e sistemas de impacto visual.</p>
+                <span class="card-badge">🎬 VFX • Shaders • Animações</span>
+            </a>
+
+            <a href="sfx_manual.html" class="card">
+                <div class="card-icon">🔊</div>
+                <h2>Manual SFX & Áudio</h2>
+                <p>Bancos de som, efeitos sonoros, triggers de áudio e configurações de SFX para habilidades.</p>
+                <span class="card-badge">🎵 SFX • Áudio • Triggers</span>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>📖 Documentação completa para desenvolvedores - Sistema de Combate Dungeon Descend</p>
+            <p>Desenvolvido com ❤️ para Godot Engine | <a href="#">GitHub Pages</a></p>
+        </div>
+    </div>
+</body>
+</html>
